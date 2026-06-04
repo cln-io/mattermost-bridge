@@ -17,6 +17,9 @@ on:
 env:
   REGISTRY: docker.io
   IMAGE_NAME: clnio/mattermost-bridge  # Change this to your Docker Hub repo
+  # docker/* actions still bundle Node 20; GitHub force-migrates to Node 24 on 2026-06-16.
+  # Opt in early so any incompatibility surfaces now rather than on the forced-cutover date.
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   test:
